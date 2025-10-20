@@ -1,15 +1,21 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
 import "./index.css";
-import App from "./App.tsx";
+import { createRoot } from "react-dom/client";
+import { StrictMode } from "react";
 import { ThemeProvider } from "./components/theme-provider.tsx";
 import { Toaster } from "./components/ui/sonner.tsx";
+import { BrowserRouter } from "react-router-dom";
+import App from "./App.tsx";
 
 createRoot(document.getElementById("root")!).render(
     <ThemeProvider>
-        <StrictMode>
-            <App />
-            <Toaster /* richColors */ position="top-right" />
-        </StrictMode>
+        <BrowserRouter>
+            <StrictMode>
+                <App />
+                <Toaster
+                    /* richColors */ position="top-right"
+                    toastOptions={{ classNames: { toast: "font-work-sans" } }}
+                />
+            </StrictMode>
+        </BrowserRouter>
     </ThemeProvider>,
 );
