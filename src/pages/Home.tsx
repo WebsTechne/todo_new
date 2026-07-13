@@ -3,6 +3,7 @@ import { v4 as uuidv4 } from "uuid";
 import {
     ArrowUp01Icon,
     CalendarAdd01Icon,
+    Delete02Icon,
     Logout02Icon,
     Moon01Icon,
     Settings02Icon,
@@ -130,8 +131,16 @@ export default function Home() {
         setDate(undefined);
     };
 
+    const deleteTask = () => {
+        if (selected.size < 1) return;
+        let idsToRemove = new Set(selected);
+
+        setTasks((prev) => prev.filter((t) => !idsToRemove.has(t.id)));
+        setSelected(new Set());
+    };
+
     const allSelected = tasks.length > 0 && selected.size === tasks.length;
-    const someSelected = selected.size > 0 && selected.size < tasks.length;
+    // const someSelected = selected.size > 0 && selected.size < tasks.length;
     const isSelected = (id: string) => {
         return selected.has(id);
     };
@@ -250,44 +259,72 @@ export default function Home() {
                     </Empty>
                 ) : (
                     <div className="mt-5 flex w-full flex-col gap-1">
-                        <div className="item hover:bg-transparent!">
-                            <span className="inline-flex items-center justify-center">
-                                <Checkbox
-                                    checked={allSelected}
-                                    onCheckedChange={handleSelectAll}
-                                />
-                            </span>
-
-                            <Separator
-                                orientation="vertical"
-                                className="h-[65%_!important]"
-                            />
+                        <div className="item h-11 gap-2 hover:bg-transparent!">
+                            <div className="h-full">
+                                <span
+                                    className={cn(
+                                        "inline-flex h-full items-center justify-center gap-2 overflow-clip duration-200",
+                                        selected.size > 0
+                                            ? "mr-2 w-max"
+                                            : "m-0! w-0",
+                                    )}
+                                >
+                                    <Checkbox
+                                        checked={allSelected}
+                                        onCheckedChange={handleSelectAll}
+                                    />
+                                    <Separator
+                                        orientation="vertical"
+                                        className="h-[65%_!important]"
+                                    />
+                                </span>
+                                <Button
+                                    size="sm"
+                                    className="bg-destructive/60 hover:bg-destructive/70 hover:scale-102 active:scale-98"
+                                    disabled={selected.size < 1}
+                                    onClick={deleteTask}
+                                >
+                                    <Delete02Icon />
+                                    Delete{" "}
+                                    {selected.size > 0 && `(${selected.size})`}
+                                </Button>
+                            </div>
                         </div>
                         {tasks.map((t) => (
                             <div
                                 key={t.id}
                                 id={t.id}
                                 className={cn(
-                                    "item group hover:text-foreground! text-muted-foreground!",
+                                    "item group hover:text-foreground! text-muted-foreground! flex-col",
                                     isSelected(t.id) && "bg-muted",
                                 )}
                             >
-                                <span className="inline-flex items-center justify-center">
-                                    <Checkbox
-                                        className={cn(
-                                            "pointer-events-none opacity-0 group-hover:pointer-events-auto group-hover:opacity-100",
-                                            isSelected(t.id) &&
-                                                "pointer-events-auto! opacity-100!",
-                                        )}
-                                        checked={selected.has(t.id)}
-                                        onCheckedChange={() =>
-                                            handleSelect(t.id)
-                                        }
-                                    />
-                                </span>
-                                <span className="line-clamp-1 inline-block flex-1">
-                                    {t.name}
-                                </span>
+                                <div className="flex w-full items-center gap-2">
+                                    <span className="inline-flex items-center justify-center">
+                                        <Checkbox
+                                            className={cn(
+                                                "pointer-events-none opacity-0 group-hover:pointer-events-auto group-hover:opacity-100",
+                                                isSelected(t.id) &&
+                                                    "pointer-events-auto! opacity-100!",
+                                            )}
+                                            checked={selected.has(t.id)}
+                                            onCheckedChange={() =>
+                                                handleSelect(t.id)
+                                            }
+                                        />
+                                    </span>
+                                    <span className="line-clamp-1! inline-block flex-1">
+                                        {t.name}
+                                    </span>
+                                </div>
+                                {t.dueDate && (
+                                    <div className="text-muted-foreground justify-center-start flex w-full gap-1 text-sm">
+                                        <Separator className="ml-6 h-lh! w-0.75! rounded-[3px]" />
+                                        <span className="">
+                                            {t.dueDate.toLocaleDateString()}
+                                        </span>
+                                    </div>
+                                )}
                             </div>
                         ))}
                     </div>

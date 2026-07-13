@@ -466,6 +466,6 @@
 
 @layer utilities {
     .item {
-        @apply hover:bg-muted flex h-11 w-full! items-center gap-2 overflow-clip rounded-md px-2 py-0.5 text-sm duration-200;
+        @apply hover:bg-muted flex w-full! items-center overflow-clip rounded-md px-2 py-2 text-lg duration-200;
     }
 }
